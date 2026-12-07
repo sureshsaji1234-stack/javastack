@@ -14,10 +14,14 @@ public class arrprocess {
 				count++;
 			}
 			val = i;
-			while (val > 0) {
+			int []arr=new int[count];
+			for(int j=0;j<count;j++) {
 				a = (val % 10);
-				total += Math.pow(a, count);
+				arr[j]=a;
 				val /= 10;
+			}
+			for(int j=0;j<count;j++) {
+				total+=arr[j];
 			}
 			if (i == total) {
 				System.out.print(i + " ");
