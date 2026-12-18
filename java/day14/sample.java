@@ -1,24 +1,53 @@
 import java.io.*;
-import java.util.*;
 
-abstract class c1{
-	public abstract void dispcircle();
-		
-	public abstract void dispsquare();
+
+interface iBank1
+{
+
+  void deposit();
+  void withdraw();
 
 }
-class c2 extends c1{
-	public void dispcircle(){
-		System.out.println("new circle");
-	}
-	public void dispsquare(){
-		System.out.println("new square");
-	}
+
+interface iBank2 
+{
+  void upi();
 }
-public class sample{
-	public static void main(String []args){
-		c1 c=new c2();
-		c.dispcircle();
-		c.dispsquare();
-	}
+
+class hdfc implements iBank1, iBank2
+{
+
+   public void deposit()
+   {
+     System.out.println(" code for deposit");
+   } 
+
+   public void withdraw()
+   {
+     System.out.println(" code for withdraw");
+   }
+
+   public void upi()
+   {
+     System.out.println(" code for UPI transaction ");
+   }  
+
+
+
+}
+
+
+class sample1
+{
+
+  public static void main(String []args)
+  {
+     hdfc h1=new hdfc();
+
+     h1.deposit();
+     h1.withdraw();
+     h1.upi();
+
+  }
+
 }
