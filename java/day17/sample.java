@@ -1,0 +1,37 @@
+import java.io.*;
+class HotelRoom{
+	public synchronized void accessTheRoom(String msg,int n){
+		try{
+			System.out.println(msg);
+			for(int i=0;i<n;i++){
+				System.out.println("Waiting...");
+				Thread.sleep(500);
+			}
+			System.out.println("Room is free");
+		}
+		catch(InterruptedException e){}
+	}
+}
+class customer1 extends Thread{
+	public HotelRoom hr;
+	public void run(){
+		hr.accessTheRoom("occupied by customer1",5);
+	}
+}
+class customer2 extends Thread{
+	public HotelRoom hr;
+	public void run(){
+		hr.accessTheRoom("occupied by customer2",6);
+	}
+}
+class sample{
+	public static void main(String []args){
+		HotelRoom obj=new HotelRoom();
+		customer1 c1=new customer1();
+		customer2 c2=new customer2();
+		c1.hr=obj;
+		c2.hr=obj;
+		c1.start();
+		c2.start();
+	}
+}
